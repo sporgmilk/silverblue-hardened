@@ -1,18 +1,17 @@
-FROM quay.io/fedora/fedora-silverblue:44
+FROM quay.io/fedora/fedora-silverblue:45
 
-RUN dnf -y install \
-        https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-44.noarch.rpm \
-        https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-44.noarch.rpm; \
-        dnf -y swap ffmpeg-free ffmpeg --allowerasing;\
-        dnf -y group install multimedia \
-            --setopt=install_weak_deps=False \
-            --exclude=PackageKit-gstreamer-plugin \
-            --allowerasing; \
-    dnf -y install curl cabextract xorg-x11-font-utils fontconfig; \
-    rpm -ivh --nodigest --nofiledigest https://downloads.sourceforge.net/project/mscorefonts2/rpms/msttcore-fonts-installer-2.6-1.noarch.rpm; \
-    dnf -y install openh264 intel-media-driver wine-core ntsync-autoload loupe chromium btop flatpak-spawn; \
+RUN dnf -y config-manager addrepo \
+	--from-repofile=https://repo.secureblue.dev/secureblue.repo; \
+    dnf -y copr enable secureblue/packages; \
+    dnf -y install openh264 trivalent bubblewrap bubblewrap-selinux \ 
+        bubblejail unrar --setopt=install_weak_deps=False; \
     dnf -y remove firefox fedora-third-party; \
+    dnf -y swap nano-default-editor vim-default-editor \
+    	--setopt=install_weak_deps=False; \
+    dnf -y install vim-X11 --setopt=install_weak_deps=False; \
     dnf clean all; \
+    flatpak uninstall --noninteractive --delete-data --assumeyes --all; \
+    systemctl mask flatpak-add-fedora-repos.service; \
     rm -rf \
         /var/cache/swcatalog \
         /var/cache/dnf \
@@ -23,7 +22,8 @@ RUN dnf -y install \
         /run/dnf\
         /tmp/.wget-hpkp_lck_0\
         /tmp/.wget-hsts_lck_0\
-        /var/log/dnf5.log*
+        /var/log/dnf5.log* \
+        /var/lib/flatpak \
+        /run/selinux-policy
 
 RUN bootc container lint
-
