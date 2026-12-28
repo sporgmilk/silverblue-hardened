@@ -4,7 +4,7 @@ RUN dnf -y config-manager addrepo \
 	--from-repofile=https://repo.secureblue.dev/secureblue.repo; \
     dnf -y copr enable secureblue/packages; \
     dnf -y install openh264 trivalent bubblewrap bubblewrap-selinux \ 
-        bubblejail unrar --setopt=install_weak_deps=False; \
+        bubblejail unrar selinux-policy-devel make --setopt=install_weak_deps=False; \
     dnf -y remove firefox fedora-third-party; \
     dnf -y swap nano-default-editor vim-default-editor \
     	--setopt=install_weak_deps=False; \
