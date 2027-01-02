@@ -4,8 +4,8 @@ RUN dnf -y config-manager addrepo \
 	--from-repofile=https://repo.secureblue.dev/secureblue.repo; \
     dnf -y install trivalent --setopt=install_weak_deps=False; \
     dnf -y copr enable sporgmilk/atomic-packages; \
-	dnf -y install trivalent-selinux bubblewrap bubblewrap-selinux \ 
-        run0edit bubblejail unrar intel-media-driver openh264 selinux-policy-devel make \
+	dnf -y install trivalent-selinux bubblewrap-selinux \ 
+        run0edit bubblejail unrar flatpakfull-selinux openh264 selinux-policy-devel make \
 		--setopt=install_weak_deps=False \
 		--disable-repo=secureblue; \
     dnf -y remove firefox fedora-third-party imv mpv; \
