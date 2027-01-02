@@ -1,4 +1,4 @@
-FROM quay.io/fedora/fedora-sericea:45
+FROM quay.io/fedora/fedora-sway-atomic:45
 
 RUN dnf -y config-manager addrepo \
 	--from-repofile=https://repo.secureblue.dev/secureblue.repo; \

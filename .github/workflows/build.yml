@@ -30,7 +30,7 @@ jobs:
         id: image
         run: |
           image_name="${IMAGE_NAME,,}"
-          version_tag="$(sed -n 's|^FROM quay.io/fedora/fedora-sericea:\([0-9][0-9]*\).*|\1|p' Containerfile | head -n 1)"
+          version_tag="$(sed -n 's|^FROM quay.io/fedora/fedora-sway-atomic:\([0-9][0-9]*\).*|\1|p' Containerfile | head -n 1)"
           if [[ -z "${version_tag}" ]]; then
             echo "Unable to determine Fedora Sway version from Containerfile" >&2
             exit 1
