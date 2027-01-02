@@ -1,16 +1,18 @@
-FROM quay.io/fedora/fedora-silverblue:45
+FROM quay.io/fedora/fedora-sericea:45
 
 RUN dnf -y config-manager addrepo \
 	--from-repofile=https://repo.secureblue.dev/secureblue.repo; \
-    dnf -y copr enable secureblue/packages; \
-    dnf -y install openh264 trivalent bubblewrap bubblewrap-selinux \ 
-        bubblejail unrar selinux-policy-devel make --setopt=install_weak_deps=False; \
-    dnf -y remove firefox fedora-third-party; \
+    dnf -y install trivalent --setopt=install_weak_deps=False; \
+    dnf -y copr enable sporgmilk/packages; \
+	dnf -y install trivalent-selinux bubblewrap bubblewrap-selinux \ 
+        run0edit bubblejail unrar intel-media-driver openh264 selinux-policy-devel make \
+		--setopt=install_weak_deps=False \
+		--disable-repo=secureblue; \
+    dnf -y remove firefox fedora-third-party imv mpv; \
     dnf -y swap nano-default-editor vim-default-editor \
     	--setopt=install_weak_deps=False; \
     dnf -y install vim-X11 --setopt=install_weak_deps=False; \
     dnf clean all; \
-    flatpak uninstall --noninteractive --delete-data --assumeyes --all; \
     systemctl mask flatpak-add-fedora-repos.service; \
     rm -rf \
         /var/cache/swcatalog \
