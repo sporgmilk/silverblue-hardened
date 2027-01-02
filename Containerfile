@@ -3,7 +3,7 @@ FROM quay.io/fedora/fedora-sericea:45
 RUN dnf -y config-manager addrepo \
 	--from-repofile=https://repo.secureblue.dev/secureblue.repo; \
     dnf -y install trivalent --setopt=install_weak_deps=False; \
-    dnf -y copr enable sporgmilk/packages; \
+    dnf -y copr enable sporgmilk/atomic-packages; \
 	dnf -y install trivalent-selinux bubblewrap bubblewrap-selinux \ 
         run0edit bubblejail unrar intel-media-driver openh264 selinux-policy-devel make \
 		--setopt=install_weak_deps=False \
